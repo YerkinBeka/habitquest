@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: habitquest-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: PROJECT_NAME
+        value: HabitQuest API
+      - key: CORS_ORIGINS
+        sync: false
